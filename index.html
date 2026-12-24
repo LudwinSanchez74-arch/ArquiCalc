@@ -1,0 +1,136 @@
+ 
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ArquiCalc</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  font-family: system-ui, sans-serif;
+  background: #101114;
+  color: #ffffff;
+  margin: 0;
+  padding: 24px;
+}
+main {
+  max-width: 650px;
+  margin: auto;
+}
+h1 { font-size: 36px; }
+p { color: #a1a1aa; }
+section {
+  background: #1c1d21;
+  border: 1px solid #34353b;
+  border-radius: 20px;
+  padding: 22px;
+  margin: 20px 0;
+}
+label {
+  display: block;
+  margin: 12px 0 6px;
+}
+input, button {
+  width: 100%;
+  padding: 14px;
+  border-radius: 10px;
+  font-size: 16px;
+}
+input {
+  background: #292a30;
+  color: white;
+  border: 1px solid #45464c;
+}
+button {
+  background: #ffffff;
+  color: #101114;
+  border: none;
+  font-weight: bold;
+  margin-top: 16px;
+  cursor: pointer;
+}
+output {
+  display: block;
+  margin-top: 16px;
+  color: #a5e8bc;
+  font-size: 20px;
+}
+footer {
+  text-align: center;
+  color: #a1a1aa;
+  font-size: 13px;
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>ArquiCalc.</h1>
+  <p>Herramientas para arquitectura y construcción.</p>
+</header>
+
+<section>
+<h2>Escalas arquitectónicas</h2>
+<label for="metros">Distancia real (metros)</label>
+<input id="metros" type="number" min="0" step="any" placeholder="Ej. 5">
+<label for="escala">Escala 1:N</label>
+<input id="escala" type="number" min="1" value="75">
+<button onclick="calcularEscala()">Calcular escala</button>
+<output id="resultadoEscala" aria-live="polite"></output>
+</section>
+
+<section>
+<h2>Calculadora de áreas</h2>
+<label for="largo">Largo (metros)</label>
+<input id="largo" type="number" min="0" step="any" placeholder="Ej. 10">
+<label for="ancho">Ancho (metros)</label>
+<input id="ancho" type="number" min="0" step="any" placeholder="Ej. 5">
+<button onclick="calcularArea()">Calcular área</button>
+<output id="resultadoArea" aria-live="polite"></output>
+</section>
+
+<footer>
+ArquiCalc · Open Source · MIT License<br>
+Versión 0.1.0
+</footer>
+</main>
+
+<script>
+function leer(id) {
+  return document.getElementById(id).valueAsNumber;
+}
+
+function mostrar(id, mensaje) {
+  document.getElementById(id).textContent = mensaje;
+}
+
+function calcularEscala() {
+  const metros = leer("metros");
+  const escala = leer("escala");
+  if (!Number.isFinite(metros) ||
+      !Number.isFinite(escala) ||
+      metros < 0 || escala < 1) {
+    mostrar("resultadoEscala", "Introduce valores válidos.");
+    return;
+  }
+  const resultado = metros * 100 / escala;
+  mostrar("resultadoEscala",
+    resultado.toFixed(2) + " cm en el plano");
+}
+
+function calcularArea() {
+  const largo = leer("largo");
+  const ancho = leer("ancho");
+  if (!Number.isFinite(largo) ||
+      !Number.isFinite(ancho) ||
+      largo < 0 || ancho < 0) {
+    mostrar("resultadoArea", "Introduce valores válidos.");
+    return;
+  }
+  mostrar("resultadoArea",
+    (largo * ancho).toFixed(2) + " m²");
+}
+</script>
+</body>
+</html>
